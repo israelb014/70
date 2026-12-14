@@ -1,10 +1,11 @@
 // Android app lifecycle: no service worker, dark system bars, the back button, shortcuts, update check,
-// daily auto-backup, Health Connect sync, reminders and the daily icon. Loaded only when isNative().
-import { getState } from './storage.js';
+// daily auto-backup, Health Connect sync (read + write), reminders and the daily icon. Loaded only when isNative().
+import { getState, setSaveListener } from './storage.js';
 import { on, tryCall } from './native.js';
 import { checkUpdate } from './updates.js';
 import { dailyAutoBackup } from './autobackup.js';
 import { syncHealth } from './health.js';
+import { pushHealth, schedulePush } from './healthWrite.js';
 import { scheduleReminders, ensureNotificationPermission } from './reminders.js';
 import { switchIconOnBackground } from './appicon.js';
 import { applyTheme } from './theme.js';
@@ -65,6 +66,7 @@ export function initNative({ ctx, screens, runAction, rerender }) {
     applyTheme();
     if (!getState().settings) return;
     const changed = [await checkUpdate(), (await syncHealth()) > 0];
+    pushHealth(); // meals + strength workouts → Health Connect (background, silent)
     await dailyAutoBackup();
     await scheduleReminders();
     if (changed.some(Boolean) && !document.querySelector('.sheet-backdrop, .timer-overlay, .breathe, .scan-overlay, .ph-flow')) rerender();
@@ -73,6 +75,7 @@ export function initNative({ ctx, screens, runAction, rerender }) {
     scheduleReminders();
     switchIconOnBackground();
   };
+  setSaveListener(() => schedulePush());
   ensureNotificationPermission();
   resume();
 }

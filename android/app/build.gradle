@@ -68,7 +68,7 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
-    // Health Connect (read-only: steps, sleep, exercise sessions + distance) — HealthConnectPlugin.kt
+    // Health Connect (read: steps, sleep, exercise + distance; write: nutrition + strength sessions) — HealthConnectPlugin.kt
     implementation "androidx.health.connect:connect-client:$healthConnectVersion"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion"
     testImplementation "junit:junit:$junitVersion"

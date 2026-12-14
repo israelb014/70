@@ -151,6 +151,11 @@ export function validateBackup(d) {
 }
 
 let onSaveError = () => {};
+let onSaved = () => {};
+/** Called after every successful save (the Android app writes its meals / workouts to Health Connect). */
+export function setSaveListener(fn) {
+  onSaved = fn;
+}
 export function setSaveErrorHandler(fn) {
   onSaveError = fn;
 }
@@ -179,6 +184,7 @@ export function save() {
   version++;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try { onSaved(); } catch { /* never blocks saving */ }
     return true;
   } catch (e) {
     console.error('Failed to save data', e);
@@ -200,6 +206,7 @@ export function resetAll() {
   }
   state = blankState();
   version++;
+  try { onSaved(); } catch { /* never blocks a reset */ }
 }
 
 export function uid() {

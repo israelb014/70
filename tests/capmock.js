@@ -49,6 +49,21 @@
       getStatus: () => ok({ available: cap.hc.available, granted: cap.hc.available ? cap.hc.granted : [] }),
       connect: () => ok({ available: cap.hc.available, granted: cap.hc.available ? cap.hc.granted : [] }),
       readData: () => (cap.hc.available ? ok({ ...cap.hc.data, granted: cap.hc.granted }) : Promise.reject(new Error('not available'))),
+      // Fake Health Connect store of the app's own records: cap.hc.store[cid] = record (upsert by cid).
+      writeRecords: (o) => {
+        if (!cap.hc.available) return Promise.reject(new Error('not available'));
+        const store = (cap.hc.store ||= {});
+        const g = cap.hc.granted, written = [], deleted = [];
+        if (g.includes('nutrition_write')) {
+          for (const r of o.nutrition || []) { store[r.cid] = { kind: 'nutrition', ...r }; written.push(r.cid); }
+          for (const cid of o.deleteNutrition || []) { delete store[cid]; deleted.push(cid); }
+        }
+        if (g.includes('exercise_write')) {
+          for (const r of o.exercise || []) { store[r.cid] = { kind: 'exercise', type: 'strength_training', ...r }; written.push(r.cid); }
+          for (const cid of o.deleteExercise || []) { delete store[cid]; deleted.push(cid); }
+        }
+        return ok({ granted: g, written, deleted });
+      },
     },
     AppIcon: {
       getActive: () => ok({ name: cap.icon }),

@@ -20,6 +20,7 @@ const APP_FILES = [
   './js/native.js',
   './js/pause.js',
   './js/health.js',
+  './js/healthWrite.js',
   './js/reminders.js',
   './js/autobackup.js',
   './js/updates.js',

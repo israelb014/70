@@ -103,7 +103,7 @@ export async function healthStatus() {
   return { available: !!r?.available, installed: !!r?.available, granted: r?.granted || [] };
 }
 
-/** Ask for read access (Health Connect's own permission screen). Resolves the granted types. */
+/** Ask for read + write access (Health Connect's own permission screen). Resolves the granted types. */
 export async function connectHealth() {
   const r = await tryCall('HealthConnect', 'connect');
   const granted = r?.granted || [];

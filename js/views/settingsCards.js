@@ -8,6 +8,7 @@ import { isNative, openExternal } from '../native.js';
 import { currentPause, startPause, endPause, pauseLastDay, isPaused } from '../pause.js';
 import { lastAutoBackup, shareLatestAutoBackup } from '../autobackup.js';
 import { healthStatus, connectHealth, syncHealth, lastHealthSync, TYPES as HC_TYPES } from '../health.js';
+import { pushHealth } from '../healthWrite.js';
 import { reminderSettings, scheduleReminders, ensureNotificationPermission } from '../reminders.js';
 import { nativeStore } from '../native.js';
 
@@ -168,7 +169,7 @@ export async function onCardsClick(a, b, ctx, root) {
       return true;
     case 'hc-connect': {
       const g = await connectHealth();
-      if (g.length) { toast('Health Connect מחובר'); await syncHealth(); } else toast('לא ניתנה הרשאה. אפשר להמשיך ידנית.');
+      if (g.length) { toast('Health Connect מחובר'); await syncHealth(); pushHealth(); } else toast('לא ניתנה הרשאה. אפשר להמשיך ידנית.');
       ctx.rerender();
       return true;
     }
