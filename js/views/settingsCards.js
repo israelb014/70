@@ -79,7 +79,7 @@ export function healthCard() {
     <div class="btn-col">
       ${hc.connected ? `<button type="button" class="btn secondary block press" data-action="hc-sync">${icon('undo')}<span>סנכרון עכשיו</span></button>` : ''}
       <button type="button" class="btn ${hc.connected ? 'ghost' : 'primary'} block press" data-action="hc-connect">${icon('heart')}<span>${hc.connected ? 'עדכון הרשאות' : 'חיבור'}</span></button>
-      <button type="button" class="link-btn press" data-action="hc-privacy">מדיניות פרטיות: הנתונים נקראים רק כדי להציג אותם באפליקציה</button>
+      <button type="button" class="link-btn press" data-action="hc-privacy">הנתונים נקראים להצגה, וארוחות ואימוני כוח נכתבים ל-Health Connect כדי שמשחק 71 יוכל להשתמש בהם.</button>
     </div>
     <p class="muted small" data-hc-missing hidden>Health Connect לא מותקן או לא זמין בטלפון. אפשר להמשיך לרשום הכול ידנית.</p>
   </section>`;

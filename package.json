@@ -1,6 +1,6 @@
 {
   "name": "seventy",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "private": true,
   "description": "70 — personal fitness tracker (web app + Android app from one codebase)",
   "type": "module",
