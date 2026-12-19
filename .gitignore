@@ -7,3 +7,12 @@ dist/
 android/keystore.properties
 android/app/release/
 tests/.out/
+# security audit: secrets, keys, local databases
+.env
+.env.*
+*.pem
+*.p12
+keystore.properties
+*.db
+*.sqlite
+node_modules/
